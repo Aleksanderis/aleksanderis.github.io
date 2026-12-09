@@ -7,22 +7,38 @@
 <meta name="description" content="Software engineer, mainly .NET. Projects: Gitunia, Geeratya, RoundTimerX, AjCoach. Software development, AI integration and Home Assistant help.">
 <link rel="icon" href="img/avatar.webp">
 <link rel="stylesheet" href="style.css">
+<script>
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
-<main>
+<header class="bar">
+  <a class="who" href="#top">Aleksandras</a>
+  <nav aria-label="Page">
+    <a href="#built">Projects</a>
+    <a href="#help">What I do</a>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M19.100 4.900l-1.800 1.800M6.700 17.300l-1.800 1.800"/></svg>
+    </button>
+  </nav>
+</header>
 
-<header class="intro">
-  <img class="avatar" src="img/avatar.webp" width="160" height="160" alt="Aleksandras's GitHub picture">
-  <div>
+<main id="top">
+
+<div class="hero">
+  <div class="pitch">
+    <img class="avatar" src="img/avatar.webp" width="120" height="120" alt="Aleksandras">
     <h1>Hi, I'm Aleksandras.</h1>
     <p>Software engineer driven by laziness: I'll happily spend 3 hours automating a 25-minute chore, so I never have to do it again and get more time to build cool stuff.</p>
-    <nav aria-label="Links">
-      <a class="tag" href="https://github.com/Aleksanderis">GitHub</a>
-      <a class="tag" href="https://www.linkedin.com/in/aleksandrastabler">LinkedIn</a>
-      <a class="tag plain" href="#help">How I can help</a>
-    </nav>
+    <div class="actions">
+      <a class="tag" href="#built">See what I've built</a>
+      <a class="tag plain" href="https://github.com/Aleksanderis">GitHub</a>
+      <a class="tag plain" href="https://www.linkedin.com/in/aleksandrastabler">LinkedIn</a>
+      <a class="tag plain" id="mail" hidden>Email me</a>
+    </div>
   </div>
-</header>
+</div>
 
 <section aria-labelledby="built">
   <h2 id="built">Things I've built</h2>
@@ -31,37 +47,49 @@
     <!-- To add a project: copy one <article> block, change the picture, name, text and links. -->
     <article class="item">
       <a class="shot zoom" href="img/gitunia.webp"><img src="img/gitunia.webp" alt="Gitunia screenshot, enlarge" loading="lazy"></a>
+      <div class="about">
       <h3>Gitunia</h3>
       <p>A terminal Git client driven by the keyboard, built around a real commit graph.</p>
+      <ul class="facts"><li>100k+ commit graphs</li><li>Worktrees</li><li>Line-by-line staging</li><li>Linux, Windows, macOS</li></ul>
       <p class="links"><a class="tag" href="https://gitunia.github.io">Website</a> <a class="tag plain" href="https://github.com/Aleksanderis/Gitunia">Source code</a></p>
+      </div>
     </article>
 
     <article class="item">
       <a class="shot zoom" href="img/geeratya.webp"><img src="img/geeratya.webp" alt="Geeratya screenshot, enlarge" loading="lazy"></a>
+      <div class="about">
       <h3>Geeratya</h3>
       <p>Jira Cloud from your terminal: boards, backlog and issues without the slow web page.</p>
+      <ul class="facts"><li>Boards and sprints</li><li>JQL search</li><li>Vim-style keys</li><li>Linux, Windows, macOS</li></ul>
       <p class="links"><a class="tag" href="https://geeratya.github.io">Website</a> <a class="tag plain" href="https://github.com/Aleksanderis/Geeratya">Source code</a></p>
+      </div>
     </article>
 
     <article class="item">
       <a class="shot phone zoom" href="img/roundtimerx.webp"><img src="img/roundtimerx.webp" alt="RoundTimerX screenshot, enlarge" loading="lazy"></a>
+      <div class="about">
       <h3>RoundTimerX</h3>
       <p>A game and workout timer for Android that counts down out loud. Built for our basketball games.</p>
+      <ul class="facts"><li>Voice countdown</li><li>Runs with the screen off</li><li>Custom formats</li><li>Android</li></ul>
       <p class="links"><a class="tag" href="https://roundtimerx.github.io">Website</a> <a class="tag plain" href="https://play.google.com/store/apps/details?id=com.callia.roundtimerx">Google Play</a></p>
+      </div>
     </article>
 
     <article class="item">
       <div class="shot code" aria-hidden="true"><code>/pre-workout<br>/post-workout<br>/weekly-review<br>/create-plan</code></div>
+      <div class="about">
       <h3>AjCoach</h3>
       <p>A training coach that reads your Garmin recovery data and adjusts the load. Runs on Claude Code.</p>
+      <ul class="facts"><li>Garmin recovery data</li><li>Pushes routines to Hevy</li><li>Python</li></ul>
       <p class="links"><a class="tag plain" href="https://github.com/Aleksanderis/AjCoach">Source code</a></p>
+      </div>
     </article>
 
   </div>
 </section>
 
 <section id="help" aria-labelledby="help-h">
-  <h2 id="help-h">I can help you with</h2>
+  <h2 id="help-h">What I do</h2>
   <div class="sheet">
     <div class="main">
       <h3>Software development</h3>
@@ -96,6 +124,16 @@
   <img alt="">
 </dialog>
 <script>
+  // put together here so the address isn't plain text in the page
+  const mail = document.getElementById('mail');
+  mail.href = 'mailto:' + ['aleksandrr', 'gmail.com'].join('@');
+  mail.hidden = false;
+  const root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
   const viewer = document.getElementById('viewer'), big = viewer.querySelector('img');
   document.querySelectorAll('a.zoom').forEach(a => a.addEventListener('click', e => {
     if (!viewer.showModal || e.ctrlKey || e.metaKey) return;
