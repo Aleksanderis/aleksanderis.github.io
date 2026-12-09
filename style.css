@@ -44,6 +44,7 @@ h3{font-size:1.5rem;font-weight:900;line-height:1.2;margin:.9rem .25rem .35rem}
 
 .sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 2.5rem;padding:1.5rem clamp(1.1rem,4vw,2.25rem) 2rem}
 .sheet .main{grid-column:1/-1;max-width:40rem}
+.sheet .main p+p{margin-top:.75rem}
 .sheet .main h3{font-size:1.6rem}
 .sheet h3{margin:.25rem 0 .4rem;font-size:1.3rem}
 .sheet p{color:var(--soft)}
