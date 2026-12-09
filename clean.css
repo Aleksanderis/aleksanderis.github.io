@@ -89,3 +89,4 @@ body:has(dialog[open]){overflow:hidden}
   .pitch{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:3.5rem;align-content:center}
   .pitch .avatar{grid-row:1/span 3;align-self:center;width:13rem;height:13rem;margin:0}
 }
+.tag[hidden]{display:none}

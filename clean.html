@@ -35,6 +35,7 @@
       <a class="tag" href="#built">See what I've built</a>
       <a class="tag plain" href="https://github.com/Aleksanderis">GitHub</a>
       <a class="tag plain" href="https://www.linkedin.com/in/aleksandrastabler">LinkedIn</a>
+      <a class="tag plain" id="mail" hidden>Email me</a>
     </div>
   </div>
 </div>
@@ -123,6 +124,10 @@
   <img alt="">
 </dialog>
 <script>
+  // put together here so the address isn't plain text in the page
+  const mail = document.getElementById('mail');
+  mail.href = 'mailto:' + ['aleksandrr', 'gmail.com'].join('@');
+  mail.hidden = false;
   const root = document.documentElement;
   document.getElementById('theme').addEventListener('click', () => {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
