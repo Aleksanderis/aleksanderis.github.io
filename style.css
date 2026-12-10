@@ -78,6 +78,10 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:48rem){
   .item,.item:nth-of-type(even),.sheet{grid-template-columns:minmax(0,1fr)}
   .item:nth-of-type(even) .shot{order:0}
+  .item{row-gap:.9rem}
+  .about{display:contents}
+  .about h3{order:-1}
+  .facts{margin:.1rem 0 .35rem}
   .avatar{width:4.5rem;height:4.5rem}
   .bar nav{gap:.75rem}.bar nav a{font-size:.9rem}
   .who{font-size:1rem}
