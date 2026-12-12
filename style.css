@@ -47,7 +47,7 @@ h2{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:600;line-height:1.15}
 h1{max-width:15em;font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:600;line-height:1.14}
 h1 span{display:block}
 .nb{white-space:nowrap}
-.intro p{max-width:48rem;text-wrap:pretty;margin-top:1.75rem;font-size:1.2rem;line-height:1.7;color:var(--soft)}
+.intro p{max-width:54rem;text-wrap:pretty;margin-top:1.75rem;font-size:1.2rem;line-height:1.7;color:var(--soft)}
 
 /* a project: what bothered me, what I built, the real thing, where to get it */
 .item{padding-top:2rem;margin-bottom:3.5rem}
