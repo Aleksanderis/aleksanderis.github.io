@@ -40,7 +40,7 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-thickne
 :root[data-theme="dark"] #theme .sun{display:block}
 :root[data-theme="dark"] #theme .moon{display:none}
 
-main{width:min(60rem,100% - 2*clamp(1.25rem,5vw,5rem));margin-inline:auto;padding-bottom:4.5rem}
+main{--gap:clamp(1.25rem,4vw,4.5rem);width:min(clamp(60rem,62vw,80rem),100% - 2*var(--gap));margin-left:var(--gap);padding-bottom:4.5rem}
 h2{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:600;line-height:1.15}
 
 .intro{padding:clamp(3rem,10vh,6rem) 0 2.5rem}
