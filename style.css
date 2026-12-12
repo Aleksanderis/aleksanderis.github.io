@@ -40,7 +40,7 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-thickne
 :root[data-theme="dark"] #theme .sun{display:block}
 :root[data-theme="dark"] #theme .moon{display:none}
 
-main{--gap:clamp(1.25rem,4vw,4.5rem);width:min(clamp(60rem,62vw,80rem),100% - 2*var(--gap));margin-left:var(--gap);padding-bottom:4.5rem}
+main{--gap:clamp(1.25rem,4vw,4.5rem);width:min(clamp(60rem,62vw,72rem),100% - 2*var(--gap));margin-left:var(--gap);padding-bottom:4.5rem}
 h2{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:600;line-height:1.15}
 
 .intro{padding:clamp(3rem,10vh,6rem) 0 2.5rem}
@@ -83,6 +83,17 @@ dialog img{display:block;max-width:100%;max-height:calc(94dvh - 5.500rem);width:
 body:has(dialog[open]){overflow:hidden}
 
 
+/* room enough: a smaller screenshot with its description beside it */
+@media (min-width:70rem){
+  .item{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);column-gap:2.75rem;align-items:center}
+  .item h2,.why{grid-column:1/-1}
+  .more{display:flex;flex-direction:column;gap:1.1rem;margin:0}
+  .more>div{display:contents}
+  .facts{order:1;line-height:1.75}
+  .links{order:2;margin-top:.4rem}
+  .shot.phone{max-height:27rem}
+  .shot.phone img{width:14rem;margin-top:1.75rem;border-radius:1rem 1rem 0 0}
+}
 /* short laptop screens: keep the contact buttons in view */
 @media (min-width:52.01rem) and (max-height:44rem){
   .side{padding-block:1.5rem}
