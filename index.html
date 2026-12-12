@@ -50,15 +50,16 @@
 </header>
 
 <main id="top">
-<svg id="ball" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="var(--ball)"/><g id="spin" fill="none" stroke="#3a1a08" stroke-width="5"><path d="M0-48V48M-48 0H48M-34-34C-8-16-8 16-34 34M34-34C8-16 8 16 34 34"/></g><path d="M-30-24A38 38 0 0 1-6-38" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/></svg>
+<div id="shade" aria-hidden="true"></div>
+<div id="ball" aria-hidden="true"><svg viewBox="-50 -50 100 100">
+  <defs><radialGradient id="lit" cx="36%" cy="28%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".62" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+  <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#7a3208" opacity=".35"/><circle cx="3" cy="3" r=".7" fill="#7a3208" opacity=".35"/></pattern></defs>
+  <g id="spin"><circle r="49" fill="#d9691f"/><circle r="49" fill="url(#grain)"/><path d="M0-49V49M-49 0H49M-35-34.500C-12-17-12 17-35 34.500M35-34.500C12-17 12 17 35 34.500" fill="none" stroke="#24150c" stroke-width="2.800"/></g>
+  <circle r="49" fill="url(#lit)"/></svg></div>
 
 <div class="hero">
   <h1>Hi, I'm <span>Aleksandras.</span></h1>
-  <div class="drive">
-    <svg class="cog big" viewBox="-104 -104 208 208" aria-hidden="true"><path d="M-9.6 -81.4L-6.5 -97.8L6.5 -97.8L9.6 -81.4L22.3 -78.9L31.4 -92.8L43.5 -87.8L40.1 -71.5L50.8 -64.4L64.5 -73.8L73.8 -64.5L64.4 -50.8L71.5 -40.1L87.8 -43.5L92.8 -31.4L78.9 -22.3L81.4 -9.6L97.8 -6.5L97.8 6.5L81.4 9.6L78.9 22.3L92.8 31.4L87.8 43.5L71.5 40.1L64.4 50.8L73.8 64.5L64.5 73.8L50.8 64.4L40.1 71.5L43.5 87.8L31.4 92.8L22.3 78.9L9.6 81.4L6.5 97.8L-6.5 97.8L-9.6 81.4L-22.3 78.9L-31.4 92.8L-43.5 87.8L-40.1 71.5L-50.8 64.4L-64.5 73.8L-73.8 64.5L-64.4 50.8L-71.5 40.1L-87.8 43.5L-92.8 31.4L-78.9 22.3L-81.4 9.6L-97.8 6.5L-97.8 -6.5L-81.4 -9.6L-78.9 -22.3L-92.8 -31.4L-87.8 -43.5L-71.5 -40.1L-64.4 -50.8L-73.8 -64.5L-64.5 -73.8L-50.8 -64.4L-40.1 -71.5L-43.5 -87.8L-31.4 -92.8L-22.3 -78.9Z"/></svg>
-    <svg class="cog small" viewBox="-54 -54 108 108" aria-hidden="true"><path d="M-8.2 -34.0L-6.7 -49.6L6.7 -49.6L8.2 -34.0L18.3 -29.8L30.3 -39.7L39.7 -30.3L29.8 -18.3L34.0 -8.2L49.6 -6.7L49.6 6.7L34.0 8.2L29.8 18.3L39.7 30.3L30.3 39.7L18.3 29.8L8.2 34.0L6.7 49.6L-6.7 49.6L-8.2 34.0L-18.3 29.8L-30.3 39.7L-39.7 30.3L-29.8 18.3L-34.0 8.2L-49.6 6.7L-49.6 -6.7L-34.0 -8.2L-29.8 -18.3L-39.7 -30.3L-30.3 -39.7L-18.3 -29.8Z"/><circle r="13"/></svg>
-    <img class="avatar" src="img/avatar.webp" width="320" height="320" alt="Aleksandras">
-  </div>
+  <img class="avatar" src="img/avatar.webp" width="460" height="460" alt="Aleksandras">
   <div class="pitch">
     <p>Software engineer driven by laziness: I'll happily spend 3 hours automating a 25-minute chore, so I never have to do it again and get more time to build cool stuff.</p>
     <div class="actions">
@@ -70,9 +71,10 @@
   </div>
 </div>
 
-<div class="ramp r" data-dir="r" style="--c:var(--red)" aria-hidden="true">
-  <svg class="dev key" viewBox="0 0 160 182"><path d="M80 100V190" stroke="var(--ink)" stroke-width="14"/><path d="M14 88h132l5 24H9z" fill="var(--ink)"/><g class="press"><path d="M30 34h100a10 10 0 0 1 10 9l6 44a10 10 0 0 1-10 11H24a10 10 0 0 1-10-11l6-44a10 10 0 0 1 10-9z" fill="var(--keyside)"/><rect x="32" y="30" width="96" height="52" rx="10" fill="var(--panel)"/><text class="sys" x="48" y="63" font-size="34" font-weight="700" fill="var(--ink)">j</text></g><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
+<div class="ramp r" data-dir="r" aria-hidden="true">
+  <svg class="dev key" viewBox="0 0 160 206"><path d="M80 100V214" stroke="var(--ink)" stroke-width="14"/><path d="M14 88h132l5 24H9z" fill="var(--ink)"/><g class="press"><path d="M30 34h100a10 10 0 0 1 10 9l6 44a10 10 0 0 1-10 11H24a10 10 0 0 1-10-11l6-44a10 10 0 0 1 10-9z" fill="var(--mid)"/><rect x="32" y="30" width="96" height="52" rx="10" fill="var(--panel)"/><text class="sys" x="48" y="63" font-size="34" font-weight="700" fill="var(--ink)">j</text></g><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
   <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="14%" y="34.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="64%" y="65.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="26%" x2="100%" y2="88%"/><line class="track" x1="0" y1="26%" x2="100%" y2="88%"/><circle class="screw" cx="14%" cy="34.7%" r="5"/><circle class="screw" cx="64%" cy="65.7%" r="5"/></svg>
+  <div class="gate"></div>
 </div>
 
 <section class="lane-r" aria-labelledby="built">
@@ -80,7 +82,7 @@
 
     <!-- To add a project: copy one <article> and the ramp above it, flip its direction (r/l) and the lane class, change the picture, name, text and links. -->
     <article class="item gitunia" id="gitunia">
-      <a class="shot zoom" href="img/gitunia.webp"><img src="img/gitunia.webp" alt="Gitunia screenshot, enlarge" loading="lazy"></a>
+      <a class="shot zoom" href="img/gitunia.webp"><img src="img/gitunia.webp" width="1400" height="967" alt="Gitunia screenshot, enlarge" loading="lazy"></a>
       <div class="about">
       <h3>Gitunia</h3>
       <p>A terminal Git client driven by the keyboard, built around a real commit graph.</p>
@@ -91,13 +93,14 @@
 
 </section>
 
-<div class="ramp l" data-dir="l" style="--c:var(--yellow)" aria-hidden="true">
-  <svg class="dev board" viewBox="0 0 160 182"><rect x="4" y="6" width="152" height="98" rx="8" fill="var(--ink)"/><path d="M80 100V190" stroke="var(--ink)" stroke-width="14"/><path d="M55 14v82M105 14v82" stroke="var(--wall)" stroke-width="2" opacity=".5"/><g fill="var(--wall)"><rect x="12" y="16" width="36" height="20" rx="4"/><rect x="12" y="42" width="36" height="20" rx="4"/><rect x="62" y="42" width="36" height="20" rx="4"/><rect x="112" y="16" width="36" height="20" rx="4"/></g><rect class="card" x="62" y="16" width="36" height="20" rx="4" fill="var(--yellow)"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
+<div class="ramp l" data-dir="l" aria-hidden="true">
+  <svg class="dev board" viewBox="0 0 160 206"><rect x="4" y="6" width="152" height="98" rx="8" fill="var(--ink)"/><path d="M80 100V214" stroke="var(--ink)" stroke-width="14"/><path d="M55 14v82M105 14v82" stroke="var(--wall)" stroke-width="2" opacity=".5"/><g fill="var(--mid)"><rect x="12" y="16" width="36" height="20" rx="4"/><rect x="12" y="42" width="36" height="20" rx="4"/><rect x="62" y="42" width="36" height="20" rx="4"/><rect x="112" y="16" width="36" height="20" rx="4"/></g><rect class="card" x="62" y="16" width="36" height="20" rx="4" fill="var(--accent)"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
   <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="36%" y="65.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="86%" y="34.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="88%" x2="100%" y2="26%"/><line class="track" x1="0" y1="88%" x2="100%" y2="26%"/><circle class="screw" cx="36%" cy="65.7%" r="5"/><circle class="screw" cx="86%" cy="34.7%" r="5"/></svg>
+  <div class="gate"></div>
 </div>
 <section class="lane-l">
     <article class="item geeratya" id="geeratya">
-      <a class="shot zoom" href="img/geeratya.webp"><img src="img/geeratya.webp" alt="Geeratya screenshot, enlarge" loading="lazy"></a>
+      <a class="shot zoom" href="img/geeratya.webp"><img src="img/geeratya.webp" width="1650" height="960" alt="Geeratya screenshot, enlarge" loading="lazy"></a>
       <div class="about">
       <h3>Geeratya</h3>
       <p>Jira Cloud from your terminal: boards, backlog and issues without the slow web page.</p>
@@ -108,13 +111,14 @@
 
 </section>
 
-<div class="ramp r" data-dir="r" style="--c:var(--blue)" aria-hidden="true">
-  <svg class="dev clock" viewBox="0 0 160 182"><path d="M80 100V190" stroke="var(--ink)" stroke-width="14"/><rect x="6" y="18" width="148" height="86" rx="12" fill="#1b1512"/><rect x="60" y="4" width="40" height="16" rx="6" fill="var(--red)"/><text class="count" x="80" y="84" text-anchor="middle" font-size="62" font-weight="700" fill="#ff9d2e">3</text><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
+<div class="ramp r" data-dir="r" aria-hidden="true">
+  <svg class="dev clock" viewBox="0 0 160 206"><path d="M80 100V214" stroke="var(--ink)" stroke-width="14"/><rect x="6" y="18" width="148" height="86" rx="12" fill="#1b1512"/><rect x="60" y="4" width="40" height="16" rx="6" fill="var(--accent)"/><text class="count" x="80" y="84" text-anchor="middle" font-size="62" font-weight="700" fill="#ff9d2e">3</text><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
   <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="14%" y="34.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="64%" y="65.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="26%" x2="100%" y2="88%"/><line class="track" x1="0" y1="26%" x2="100%" y2="88%"/><circle class="screw" cx="14%" cy="34.7%" r="5"/><circle class="screw" cx="64%" cy="65.7%" r="5"/></svg>
+  <div class="gate"></div>
 </div>
 <section class="lane-r">
     <article class="item roundtimerx" id="roundtimerx">
-      <a class="shot phone zoom" href="img/roundtimerx.webp"><img src="img/roundtimerx.webp" alt="RoundTimerX screenshot, enlarge" loading="lazy"></a>
+      <a class="shot phone zoom" href="img/roundtimerx.webp"><img src="img/roundtimerx.webp" width="720" height="1280" alt="RoundTimerX screenshot, enlarge" loading="lazy"></a>
       <div class="about">
       <h3>RoundTimerX</h3>
       <p>A game and workout timer for Android that counts down out loud. Built for our basketball games.</p>
@@ -125,9 +129,10 @@
 
 </section>
 
-<div class="ramp l" data-dir="l" style="--c:var(--red)" aria-hidden="true">
-  <svg class="dev light" viewBox="0 0 160 182"><path d="M80 84V190" stroke="var(--ink)" stroke-width="14"/><rect x="6" y="26" width="148" height="62" rx="31" fill="var(--ink)"/><circle class="l r" cx="37" cy="57" r="19"/><circle class="l y" cx="80" cy="57" r="19"/><circle class="l g" cx="123" cy="57" r="19"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
+<div class="ramp l" data-dir="l" aria-hidden="true">
+  <svg class="dev light" viewBox="0 0 160 206"><path d="M80 84V214" stroke="var(--ink)" stroke-width="14"/><rect x="6" y="26" width="148" height="62" rx="31" fill="var(--ink)"/><circle class="l r" cx="37" cy="57" r="19"/><circle class="l y" cx="80" cy="57" r="19"/><circle class="l g" cx="123" cy="57" r="19"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
   <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="36%" y="65.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="86%" y="34.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="88%" x2="100%" y2="26%"/><line class="track" x1="0" y1="88%" x2="100%" y2="26%"/><circle class="screw" cx="36%" cy="65.7%" r="5"/><circle class="screw" cx="86%" cy="34.7%" r="5"/></svg>
+  <div class="gate"></div>
 </div>
 <section class="lane-l">
     <article class="item ajcoach" id="ajcoach">
@@ -141,9 +146,10 @@
     </article>
 </section>
 
-<div class="ramp r" data-dir="r" style="--c:var(--yellow)" aria-hidden="true">
-  <svg class="dev bulb" viewBox="0 0 160 182"><g class="rays" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"><path d="M80 2v8M28 16l7 7M132 16l-7 7M14 58h10M136 58h10"/></g><circle class="glass" cx="80" cy="54" r="35"/><path d="M66 58l7-10 7 10 7-10 7 10M71 58v26M89 58v26" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><rect x="60" y="84" width="40" height="24" rx="5" fill="var(--ink)"/><path d="M80 104V190" stroke="var(--ink)" stroke-width="14"/><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
+<div class="ramp r" data-dir="r" aria-hidden="true">
+  <svg class="dev bulb" viewBox="0 0 160 206"><g class="rays" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"><path d="M80 2v8M28 16l7 7M132 16l-7 7M14 58h10M136 58h10"/></g><circle class="glass" cx="80" cy="54" r="35"/><path d="M66 58l7-10 7 10 7-10 7 10M71 58v26M89 58v26" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><rect x="60" y="84" width="40" height="24" rx="5" fill="var(--ink)"/><path d="M80 104V214" stroke="var(--ink)" stroke-width="14"/><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
   <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="14%" y="34.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="64%" y="65.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="26%" x2="100%" y2="88%"/><line class="track" x1="0" y1="26%" x2="100%" y2="88%"/><circle class="screw" cx="14%" cy="34.7%" r="5"/><circle class="screw" cx="64%" cy="65.7%" r="5"/></svg>
+  <div class="gate"></div>
 </div>
 <section class="lane-r" id="help" aria-labelledby="help-h">
   <h2 id="help-h">What I do</h2>
@@ -164,13 +170,14 @@
   </div>
 </section>
 
-<div class="ramp l last" data-dir="l" style="--c:var(--blue)" aria-hidden="true">
-  <svg class="dev flag" viewBox="0 0 160 182"><path d="M80 190V14" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path class="cloth" d="M80 16h66l-18 20 18 20H80z" fill="var(--red)"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
+<div class="ramp l last" data-dir="l" aria-hidden="true">
+  <svg class="dev flag" viewBox="0 0 160 206"><path d="M80 214V14" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path class="cloth" d="M80 16h66l-18 20 18 20H80z" fill="var(--accent)"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
   <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="36%" y="65.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="86%" y="34.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="88%" x2="100%" y2="26%"/><line class="track" x1="0" y1="88%" x2="100%" y2="26%"/><circle class="screw" cx="36%" cy="65.7%" r="5"/><circle class="screw" cx="86%" cy="34.7%" r="5"/></svg>
+  <div class="gate"></div>
 </div>
 <section class="lane-l finale" aria-labelledby="off">
-  <svg class="hoop back" viewBox="0 0 200 260" aria-hidden="true"><rect x="14" y="6" width="172" height="116" rx="8" fill="var(--panel)"/><rect x="66" y="52" width="68" height="50" fill="none" stroke="var(--red)" stroke-width="6"/></svg>
-  <svg class="hoop front" viewBox="0 0 200 260" aria-hidden="true"><g class="net" fill="none" stroke="var(--ink)" stroke-width="3.500" stroke-linejoin="round"><path d="M48 124l14 44 10 50M76 124l-14 44 26 50M76 124l24 44-28 50M124 124l-24 44 28 50M124 124l14 44-26 50M152 124l-14 44-10 50M48 124l52 44M152 124l-52 44"/></g><path d="M42 122h116" stroke="var(--red)" stroke-width="11" stroke-linecap="round"/></svg>
+  <svg class="hoop back" viewBox="0 0 200 260" aria-hidden="true"><rect x="14" y="6" width="172" height="116" rx="8" fill="var(--panel)"/><rect x="66" y="52" width="68" height="50" fill="none" stroke="var(--accent)" stroke-width="6"/></svg>
+  <svg class="hoop front" viewBox="0 0 200 260" aria-hidden="true"><g class="net" fill="none" stroke="var(--ink)" stroke-width="3.500" stroke-linejoin="round"><path d="M48 124l14 44 10 50M76 124l-14 44 26 50M76 124l24 44-28 50M124 124l-24 44 28 50M124 124l14 44-26 50M152 124l-14 44-10 50M48 124l52 44M152 124l-52 44"/></g><path d="M42 122h116" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/></svg>
   <h2 id="off">Off the keyboard</h2>
   <p class="hobbies">Basketball, gym, home automation and 3D printing.</p>
   <p class="ask">Got a chore that should do itself?</p>
