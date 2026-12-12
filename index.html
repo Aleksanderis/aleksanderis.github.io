@@ -33,6 +33,7 @@
 }
 </script>
 <link rel="icon" href="img/avatar.webp">
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
   try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -44,35 +45,41 @@
   <nav aria-label="Page">
     <a href="#built">Projects</a>
     <a href="#help">What I do</a>
-    <button id="theme" type="button" aria-label="Switch between light and dark theme">
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M19.100 4.900l-1.800 1.800M6.700 17.300l-1.800 1.800"/></svg>
-    </button>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme"><span class="rocker"></span></button>
   </nav>
 </header>
 
 <main id="top">
+<svg id="ball" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="var(--ball)"/><g id="spin" fill="none" stroke="#3a1a08" stroke-width="5"><path d="M0-48V48M-48 0H48M-34-34C-8-16-8 16-34 34M34-34C8-16 8 16 34 34"/></g><path d="M-30-24A38 38 0 0 1-6-38" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/></svg>
 
 <div class="hero">
+  <h1>Hi, I'm <span>Aleksandras.</span></h1>
+  <div class="drive">
+    <svg class="cog big" viewBox="-104 -104 208 208" aria-hidden="true"><path d="M-9.6 -81.4L-6.5 -97.8L6.5 -97.8L9.6 -81.4L22.3 -78.9L31.4 -92.8L43.5 -87.8L40.1 -71.5L50.8 -64.4L64.5 -73.8L73.8 -64.5L64.4 -50.8L71.5 -40.1L87.8 -43.5L92.8 -31.4L78.9 -22.3L81.4 -9.6L97.8 -6.5L97.8 6.5L81.4 9.6L78.9 22.3L92.8 31.4L87.8 43.5L71.5 40.1L64.4 50.8L73.8 64.5L64.5 73.8L50.8 64.4L40.1 71.5L43.5 87.8L31.4 92.8L22.3 78.9L9.6 81.4L6.5 97.8L-6.5 97.8L-9.6 81.4L-22.3 78.9L-31.4 92.8L-43.5 87.8L-40.1 71.5L-50.8 64.4L-64.5 73.8L-73.8 64.5L-64.4 50.8L-71.5 40.1L-87.8 43.5L-92.8 31.4L-78.9 22.3L-81.4 9.6L-97.8 6.5L-97.8 -6.5L-81.4 -9.6L-78.9 -22.3L-92.8 -31.4L-87.8 -43.5L-71.5 -40.1L-64.4 -50.8L-73.8 -64.5L-64.5 -73.8L-50.8 -64.4L-40.1 -71.5L-43.5 -87.8L-31.4 -92.8L-22.3 -78.9Z"/></svg>
+    <svg class="cog small" viewBox="-54 -54 108 108" aria-hidden="true"><path d="M-8.2 -34.0L-6.7 -49.6L6.7 -49.6L8.2 -34.0L18.3 -29.8L30.3 -39.7L39.7 -30.3L29.8 -18.3L34.0 -8.2L49.6 -6.7L49.6 6.7L34.0 8.2L29.8 18.3L39.7 30.3L30.3 39.7L18.3 29.8L8.2 34.0L6.7 49.6L-6.7 49.6L-8.2 34.0L-18.3 29.8L-30.3 39.7L-39.7 30.3L-29.8 18.3L-34.0 8.2L-49.6 6.7L-49.6 -6.7L-34.0 -8.2L-29.8 -18.3L-39.7 -30.3L-30.3 -39.7L-18.3 -29.8Z"/><circle r="13"/></svg>
+    <img class="avatar" src="img/avatar.webp" width="320" height="320" alt="Aleksandras">
+  </div>
   <div class="pitch">
-    <img class="avatar" src="img/avatar.webp" width="120" height="120" alt="Aleksandras">
-    <h1>Hi, I'm Aleksandras.</h1>
     <p>Software engineer driven by laziness: I'll happily spend 3 hours automating a 25-minute chore, so I never have to do it again and get more time to build cool stuff.</p>
     <div class="actions">
       <a class="tag" href="#built">See what I've built</a>
       <a class="tag plain" href="https://github.com/Aleksanderis">GitHub</a>
       <a class="tag plain" href="https://www.linkedin.com/in/aleksandrastabler">LinkedIn</a>
-      <a class="tag plain" id="mail" hidden>Email me</a>
+      <a class="tag plain mail" hidden>Email me</a>
     </div>
   </div>
 </div>
 
-<section aria-labelledby="built">
-  <h2 id="built">Things I've built</h2>
-  <div class="wall">
+<div class="ramp r" data-dir="r" style="--c:var(--red)" aria-hidden="true">
+  <svg class="dev key" viewBox="0 0 160 182"><path d="M80 100V190" stroke="var(--ink)" stroke-width="14"/><path d="M14 88h132l5 24H9z" fill="var(--ink)"/><g class="press"><path d="M30 34h100a10 10 0 0 1 10 9l6 44a10 10 0 0 1-10 11H24a10 10 0 0 1-10-11l6-44a10 10 0 0 1 10-9z" fill="var(--keyside)"/><rect x="32" y="30" width="96" height="52" rx="10" fill="var(--panel)"/><text class="sys" x="48" y="63" font-size="34" font-weight="700" fill="var(--ink)">j</text></g><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
+  <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="14%" y="34.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="64%" y="65.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="26%" x2="100%" y2="88%"/><line class="track" x1="0" y1="26%" x2="100%" y2="88%"/><circle class="screw" cx="14%" cy="34.7%" r="5"/><circle class="screw" cx="64%" cy="65.7%" r="5"/></svg>
+</div>
 
-    <!-- To add a project: copy one <article> block, change the picture, name, text and links. -->
-    <article class="item">
+<section class="lane-r" aria-labelledby="built">
+  <h2 id="built">Things I've built</h2>
+
+    <!-- To add a project: copy one <article> and the ramp above it, flip its direction (r/l) and the lane class, change the picture, name, text and links. -->
+    <article class="item gitunia" id="gitunia">
       <a class="shot zoom" href="img/gitunia.webp"><img src="img/gitunia.webp" alt="Gitunia screenshot, enlarge" loading="lazy"></a>
       <div class="about">
       <h3>Gitunia</h3>
@@ -82,7 +89,14 @@
       </div>
     </article>
 
-    <article class="item">
+</section>
+
+<div class="ramp l" data-dir="l" style="--c:var(--yellow)" aria-hidden="true">
+  <svg class="dev board" viewBox="0 0 160 182"><rect x="4" y="6" width="152" height="98" rx="8" fill="var(--ink)"/><path d="M80 100V190" stroke="var(--ink)" stroke-width="14"/><path d="M55 14v82M105 14v82" stroke="var(--wall)" stroke-width="2" opacity=".5"/><g fill="var(--wall)"><rect x="12" y="16" width="36" height="20" rx="4"/><rect x="12" y="42" width="36" height="20" rx="4"/><rect x="62" y="42" width="36" height="20" rx="4"/><rect x="112" y="16" width="36" height="20" rx="4"/></g><rect class="card" x="62" y="16" width="36" height="20" rx="4" fill="var(--yellow)"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
+  <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="36%" y="65.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="86%" y="34.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="88%" x2="100%" y2="26%"/><line class="track" x1="0" y1="88%" x2="100%" y2="26%"/><circle class="screw" cx="36%" cy="65.7%" r="5"/><circle class="screw" cx="86%" cy="34.7%" r="5"/></svg>
+</div>
+<section class="lane-l">
+    <article class="item geeratya" id="geeratya">
       <a class="shot zoom" href="img/geeratya.webp"><img src="img/geeratya.webp" alt="Geeratya screenshot, enlarge" loading="lazy"></a>
       <div class="about">
       <h3>Geeratya</h3>
@@ -92,7 +106,14 @@
       </div>
     </article>
 
-    <article class="item">
+</section>
+
+<div class="ramp r" data-dir="r" style="--c:var(--blue)" aria-hidden="true">
+  <svg class="dev clock" viewBox="0 0 160 182"><path d="M80 100V190" stroke="var(--ink)" stroke-width="14"/><rect x="6" y="18" width="148" height="86" rx="12" fill="#1b1512"/><rect x="60" y="4" width="40" height="16" rx="6" fill="var(--red)"/><text class="count" x="80" y="84" text-anchor="middle" font-size="62" font-weight="700" fill="#ff9d2e">3</text><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
+  <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="14%" y="34.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="64%" y="65.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="26%" x2="100%" y2="88%"/><line class="track" x1="0" y1="26%" x2="100%" y2="88%"/><circle class="screw" cx="14%" cy="34.7%" r="5"/><circle class="screw" cx="64%" cy="65.7%" r="5"/></svg>
+</div>
+<section class="lane-r">
+    <article class="item roundtimerx" id="roundtimerx">
       <a class="shot phone zoom" href="img/roundtimerx.webp"><img src="img/roundtimerx.webp" alt="RoundTimerX screenshot, enlarge" loading="lazy"></a>
       <div class="about">
       <h3>RoundTimerX</h3>
@@ -102,7 +123,14 @@
       </div>
     </article>
 
-    <article class="item">
+</section>
+
+<div class="ramp l" data-dir="l" style="--c:var(--red)" aria-hidden="true">
+  <svg class="dev light" viewBox="0 0 160 182"><path d="M80 84V190" stroke="var(--ink)" stroke-width="14"/><rect x="6" y="26" width="148" height="62" rx="31" fill="var(--ink)"/><circle class="l r" cx="37" cy="57" r="19"/><circle class="l y" cx="80" cy="57" r="19"/><circle class="l g" cx="123" cy="57" r="19"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
+  <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="36%" y="65.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="86%" y="34.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="88%" x2="100%" y2="26%"/><line class="track" x1="0" y1="88%" x2="100%" y2="26%"/><circle class="screw" cx="36%" cy="65.7%" r="5"/><circle class="screw" cx="86%" cy="34.7%" r="5"/></svg>
+</div>
+<section class="lane-l">
+    <article class="item ajcoach" id="ajcoach">
       <div class="shot code" aria-hidden="true"><code>/pre-workout<br>/post-workout<br>/weekly-review<br>/create-plan</code></div>
       <div class="about">
       <h3>AjCoach</h3>
@@ -111,11 +139,13 @@
       <p class="links"><a class="tag plain" href="https://github.com/Aleksanderis/AjCoach">Source code</a></p>
       </div>
     </article>
-
-  </div>
 </section>
 
-<section id="help" aria-labelledby="help-h">
+<div class="ramp r" data-dir="r" style="--c:var(--yellow)" aria-hidden="true">
+  <svg class="dev bulb" viewBox="0 0 160 182"><g class="rays" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"><path d="M80 2v8M28 16l7 7M132 16l-7 7M14 58h10M136 58h10"/></g><circle class="glass" cx="80" cy="54" r="35"/><path d="M66 58l7-10 7 10 7-10 7 10M71 58v26M89 58v26" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><rect x="60" y="84" width="40" height="24" rx="5" fill="var(--ink)"/><path d="M80 104V190" stroke="var(--ink)" stroke-width="14"/><path d="M80 116H52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:52px 116px"><path d="M52 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="52" cy="116" r="7" fill="var(--ink)"/></svg>
+  <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="14%" y="34.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="64%" y="65.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="26%" x2="100%" y2="88%"/><line class="track" x1="0" y1="26%" x2="100%" y2="88%"/><circle class="screw" cx="14%" cy="34.7%" r="5"/><circle class="screw" cx="64%" cy="65.7%" r="5"/></svg>
+</div>
+<section class="lane-r" id="help" aria-labelledby="help-h">
   <h2 id="help-h">What I do</h2>
   <div class="sheet">
     <div class="main">
@@ -134,15 +164,23 @@
   </div>
 </section>
 
-<section aria-labelledby="off">
+<div class="ramp l last" data-dir="l" style="--c:var(--blue)" aria-hidden="true">
+  <svg class="dev flag" viewBox="0 0 160 182"><path d="M80 190V14" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path class="cloth" d="M80 16h66l-18 20 18 20H80z" fill="var(--red)"/><path d="M80 116H108" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g class="flap" style="transform-origin:108px 116px"><path d="M108 116v34" stroke="var(--flap)" stroke-width="12" stroke-linecap="round"/></g><circle cx="108" cy="116" r="7" fill="var(--ink)"/></svg>
+  <svg class="rail" width="100%" height="100%"><g class="peg"><rect x="36%" y="65.7%" width="22" height="58" rx="7"/></g><g class="peg"><rect x="86%" y="34.7%" width="22" height="58" rx="7"/></g><line class="side" x1="0" y1="88%" x2="100%" y2="26%"/><line class="track" x1="0" y1="88%" x2="100%" y2="26%"/><circle class="screw" cx="36%" cy="65.7%" r="5"/><circle class="screw" cx="86%" cy="34.7%" r="5"/></svg>
+</div>
+<section class="lane-l finale" aria-labelledby="off">
+  <svg class="hoop back" viewBox="0 0 200 260" aria-hidden="true"><rect x="14" y="6" width="172" height="116" rx="8" fill="var(--panel)"/><rect x="66" y="52" width="68" height="50" fill="none" stroke="var(--red)" stroke-width="6"/></svg>
+  <svg class="hoop front" viewBox="0 0 200 260" aria-hidden="true"><g class="net" fill="none" stroke="var(--ink)" stroke-width="3.500" stroke-linejoin="round"><path d="M48 124l14 44 10 50M76 124l-14 44 26 50M76 124l24 44-28 50M124 124l-24 44 28 50M124 124l14 44-26 50M152 124l-14 44-10 50M48 124l52 44M152 124l-52 44"/></g><path d="M42 122h116" stroke="var(--red)" stroke-width="11" stroke-linecap="round"/></svg>
   <h2 id="off">Off the keyboard</h2>
-  <ul class="hooks">
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 6v36M6 24h36M11 11c9 7 9 19 0 26M37 11c-9 7-9 19 0 26"/></svg>Basketball</li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 24h20M8 15h6v18H8zM34 15h6v18h-6zM4 20v8M44 20v8"/></svg>Gym</li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 7l18 16M11 20v21h26V20M20 41V29h8v12"/></svg>Home automation</li>
-    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h32v36H8zM8 16h32M19 16v7h10v-7M24 23v4M15 35h18v7H15z"/></svg>3D printing</li>
-  </ul>
+  <p class="hobbies">Basketball, gym, home automation and 3D printing.</p>
+  <p class="ask">Got a chore that should do itself?</p>
+  <div class="actions">
+    <a class="tag mail" hidden>Email me</a>
+    <a class="tag plain" href="https://github.com/Aleksanderis">GitHub</a>
+    <a class="tag plain" href="https://www.linkedin.com/in/aleksandrastabler">LinkedIn</a>
+  </div>
 </section>
+<div class="floor" aria-hidden="true"></div>
 
 </main>
 
@@ -152,9 +190,10 @@
 </dialog>
 <script>
   // put together here so the address isn't plain text in the page
-  const mail = document.getElementById('mail');
-  mail.href = 'mailto:' + ['aleksandrr', 'gmail.com'].join('@');
-  mail.hidden = false;
+  document.querySelectorAll('.mail').forEach(a => {
+    a.href = 'mailto:' + ['aleksandrr', 'gmail.com'].join('@');
+    a.hidden = false;
+  });
   const root = document.documentElement;
   document.getElementById('theme').addEventListener('click', () => {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -171,5 +210,6 @@
   }));
   viewer.addEventListener('click', e => { if (e.target !== big) viewer.close(); });
 </script>
+<script src="machine.js" defer></script>
 </body>
 </html>
