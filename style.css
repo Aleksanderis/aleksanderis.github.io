@@ -5,20 +5,19 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--soft) var(--bg)}
-body{display:grid;grid-template-columns:23rem minmax(0,1fr);font:400 1.0625rem/1.6 var(--sys);color:var(--ink);background:var(--bg)}
+body{display:grid;grid-template-columns:17rem minmax(0,1fr);font:400 1.0625rem/1.6 var(--sys);color:var(--ink);background:var(--bg)}
 ::selection{background:var(--accent);color:var(--on-accent)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 h1,h2,h3,.why,.big{font-family:var(--serif);letter-spacing:-.02em;text-wrap:balance}
 
 /* side panel: who, where to go, how to reach */
-.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--side-line) transparent;display:flex;flex-direction:column;padding:clamp(1.5rem,4.5vh,3rem) 2.5rem;background:var(--side);color:#f2f7f4}
+.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--side-line) transparent;display:flex;flex-direction:column;padding:clamp(1.5rem,5vh,3rem) 2rem;background:var(--side);color:#f2f7f4}
 .side :focus-visible{outline-color:#fff}
-.avatar{width:clamp(5.5rem,15vh,8.5rem);height:auto;border-radius:50%;flex:none}
-h1{margin:1.75rem 0 1.1rem;font-size:2.15rem;font-weight:600;line-height:1.15}
-.side>p{line-height:1.7;color:var(--side-soft)}
-.side>p strong{text-wrap:balance;display:block;margin-bottom:.5rem;font-weight:600;color:#f2f7f4}
-nav{display:grid;margin:2rem 0}
+.avatar{width:7rem;height:auto;border-radius:50%;flex:none}
+.name{margin-top:1.1rem;color:var(--side-soft)}
+.name strong{display:block;font:600 1.5rem/1.3 var(--serif);letter-spacing:-.02em;color:#f2f7f4}
+nav{display:grid;margin:2.25rem 0}
 nav a{padding:.4rem 0;font-weight:600;color:var(--side-soft);text-decoration:none}
 nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}
 nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
@@ -29,6 +28,7 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-thickne
 .tag.plain{background:transparent;color:var(--accent)}
 .tag.plain:hover{background:var(--tint)}
 .tag[hidden]{display:none}
+.side .tag{flex:1 1 auto;justify-content:center;padding-inline:.75rem}
 .side .tag{border-color:#f2f7f4;background:#f2f7f4;color:#12372a}
 .side .tag:hover{background:#d5e6dc}
 .side .tag.plain,#theme{border:1px solid var(--side-line);background:transparent;color:#f2f7f4}
@@ -40,19 +40,22 @@ nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-thickne
 :root[data-theme="dark"] #theme .sun{display:block}
 :root[data-theme="dark"] #theme .moon{display:none}
 
-main{width:min(76rem,100%);padding:clamp(2.5rem,7vh,4.5rem) clamp(1.5rem,4.5vw,5rem) 5rem}
-h2{font-size:clamp(2rem,3.9vw,3.4rem);font-weight:600;line-height:1.12}
+main{width:min(60rem,100% - 2*clamp(1.25rem,5vw,5rem));margin-inline:auto;padding-bottom:6rem}
+h2{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:600;line-height:1.15}
 
-/* a project: what bothered me, what I built, the real thing */
-.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,3.5vw,3.5rem);align-items:center;padding-block:clamp(2.5rem,7vh,4.25rem);scroll-margin-top:0}
-.item:nth-of-type(even){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-.item:nth-of-type(even) .shot{order:-1}
-h3{font-size:1.2rem;font-weight:700;line-height:1.3}
-.why{margin:1rem 0 1.75rem;font-size:clamp(1.4rem,1.75vw,1.7rem);font-weight:500;line-height:1.35;color:var(--soft)}
-.why strong{display:block;margin-top:.75rem;font-weight:600;color:var(--accent)}
-.about>p:not(.why){max-width:30rem}
-.about>.links{margin-top:1.75rem}
-.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.intro{padding:clamp(4rem,15vh,9rem) 0 clamp(4rem,13vh,8rem)}
+h1{max-width:15em;font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:600;line-height:1.14}
+h1 span{display:block}
+.intro p{max-width:38rem;margin-top:1.75rem;font-size:1.2rem;line-height:1.7;color:var(--soft)}
+
+/* a project: what bothered me, what I built, the real thing, where to get it */
+.item{padding-top:3.5rem;margin-bottom:clamp(4.5rem,12vh,8rem)}
+.item h2{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.why{max-width:25em;margin:.75rem 0 2.25rem;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:500;line-height:1.35;color:var(--soft)}
+.why strong{display:block;font-weight:600;color:var(--accent)}
+.more{display:flex;justify-content:space-between;align-items:center;gap:1.25rem 3rem;margin-top:1.75rem}
+.more>p:first-child{max-width:32rem}
+.links{display:flex;flex:none;flex-wrap:wrap;gap:.6rem}
 .shot{display:block;overflow:hidden;border-radius:.65rem;background:#15191b;box-shadow:0 20px 36px -22px var(--shadow)}
 .shot img{display:block;width:100%;height:auto;transition:scale .5s cubic-bezier(.16,1,.3,1)}
 .zoom{cursor:zoom-in}
@@ -65,7 +68,7 @@ h3{font-size:1.2rem;font-weight:700;line-height:1.3}
 .help{margin-top:2rem;padding-top:clamp(2.5rem,7vh,4.5rem);border-top:1px solid var(--line)}
 .sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 3.5rem;margin-top:2rem}
 .sheet .main{grid-column:1/-1}
-.sheet h3{margin-bottom:.5rem;font-size:1.4rem;font-weight:600}
+.sheet h3{margin-bottom:.5rem;font-size:1.4rem;font-weight:600;line-height:1.3}
 .sheet p{max-width:44rem;color:var(--soft)}
 .sheet p+p{margin-top:.75rem}
 #off{margin-top:4.5rem;padding-top:clamp(2.5rem,7vh,4.5rem);border-top:1px solid var(--line)}
@@ -77,38 +80,27 @@ dialog img{display:block;max-width:100%;max-height:calc(94dvh - 5.500rem);width:
 body:has(dialog[open]){overflow:hidden}
 
 
-@media (max-width:75rem){
-  body{grid-template-columns:19.5rem minmax(0,1fr)}
-  .side{padding-inline:1.75rem}
-  h1{font-size:1.85rem}
-  .item,.item:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
-  .item:nth-of-type(even) .shot{order:0}
-  .why{font-size:1.5rem}
-}
 /* short laptop screens: keep the contact buttons in view */
-@media (min-width:52.01rem) and (max-height:50rem){
-  .side{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:1rem;align-items:center;padding-block:1.5rem}
+@media (min-width:52.01rem) and (max-height:44rem){
+  .side{padding-block:1.5rem}
   .avatar{width:4.5rem}
-  h1{margin:0;font-size:1.6rem}
-  .side>p,nav,.contact{grid-column:1/-1}
-  .side>p{margin-top:1rem}
-  nav{margin:1rem 0}
+  .name{margin-top:.75rem}
+  nav{margin:1.25rem 0}
   nav a{padding:.25rem 0}
-  .contact{align-self:end}
 }
 /* phones and small tablets: the panel becomes the top of the page */
 @media (max-width:52rem){
   body{display:block}
-  .side{position:static;height:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1.1rem;align-items:center;padding:1.5rem 1.25rem 1.75rem}
-  .avatar{width:5rem}
-  h1{margin:0;font-size:1.75rem}
-  .side>p,.contact,nav{grid-column:1/-1}
-  .side>p{margin-top:1rem}
-  nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:1rem 0}
-  nav a{padding:.55rem 0}
-  .contact{gap:.5rem}
-  .side .tag{padding-inline:.7rem}
-  main{padding:2.25rem 1.25rem 3.5rem}
+  .side{position:static;height:auto;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:center;padding:1.25rem}
+  .avatar{width:4rem}
+  .name{margin:0}
+  nav{display:none}
+  .contact{grid-column:1/-1;gap:.5rem;margin-top:1.1rem}
+  .side .tag{flex:none;padding-inline:.7rem}
+  .intro{padding:3rem 0 2.5rem}
+  .intro p{font-size:1.1rem}
+  .item{padding-top:2rem;margin-bottom:3.5rem}
+  .more{flex-direction:column;align-items:flex-start}
   .sheet{grid-template-columns:minmax(0,1fr)}
   .shot.phone{max-height:27rem}
 }
